@@ -1,14 +1,12 @@
-# **Tech Challenge 2**
+# Two CI/CD Paths to Amazon EKS: Jenkins and GitOps with Argo CD
 
-DevOps Tech Challenge — Node.js application deployment with Docker, Terraform, AWS EKS, Jenkins, and Argo CD
+Node.js app on Amazon EKS, provisioned with Terraform and packaged with Helm. Deployed two ways: a push-based Jenkins pipeline and pull-based GitOps with GitHub Actions and Argo CD
 
 <h2>Overview</h2>
 
 A Node.js "Hello, World!" application deployed to an Amazon EKS cluster provisioned entirely with Terraform. The application is containerized with Docker, stored in Amazon ECR, packaged as a Helm chart, and exposed through an Application Load Balancer.
 
 Two independent CI/CD pipelines deliver the same chart. The `main` branch uses a push-based Jenkins pipeline. The `gitops` branch uses GitHub Actions for CI and Argo CD for pull-based CD.
-
-<b>Live application:</b> http://k8s-default-hellowor-1800b9d2ea-1139299927.us-east-1.elb.amazonaws.com
 
 Hello World served through the ALB<img width="676" height="122" alt="01-app-in-browser" src="https://github.com/user-attachments/assets/8703d945-fa89-4174-b2bc-40c4499d4f29" />
 
