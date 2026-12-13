@@ -7,7 +7,7 @@ variable "aws_region" {
 variable "project_name" {
   description = "Name of the project"
   type        = string
-  default     = "devops-challenge-2"
+  default     = "eks-gitops"
 }
 
 variable "environment" {
@@ -25,7 +25,7 @@ variable "vpc_cidr" {
 variable "cluster_name" {
   description = "EKS cluster name"
   type        = string
-  default     = "devops-ch2-cluster"
+  default     = "eks-gitops-cluster"
 }
 
 variable "cluster_version" {

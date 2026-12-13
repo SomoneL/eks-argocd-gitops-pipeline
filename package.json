@@ -1,5 +1,5 @@
 {
-  "name": "devops-tech-challenge2",
+  "name": "eks-argocd-gitops-pipeline",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
@@ -8,15 +8,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/SomoneL/devops-tech-challenge-2.git"
+    "url": "git+https://github.com/SomoneL/eks-argocd-gitops-pipeline.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/SomoneL/devops-tech-challenge-2/issues"
+    "url": "https://github.com/SomoneL/eks-argocd-gitops-pipeline/issues"
   },
-  "homepage": "https://github.com/SomoneL/devops-tech-challenge-2#readme",
+  "homepage": "https://github.com/SomoneL/eks-argocd-gitops-pipeline#readme",
   "description": "",
   "dependencies": {
     "express": "^5.2.1"

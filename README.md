@@ -38,8 +38,8 @@ Internet
 
 <ul>
   <li><b>VPC</b> 10.0.0.0/16 — public subnets 10.0.3.0/24 and 10.0.4.0/24, private subnets 10.0.1.0/24 and 10.0.2.0/24, one shared NAT Gateway</li>
-  <li><b>EKS cluster</b> devops-ch2-cluster, Kubernetes 1.34, managed node group on t3.small, add-ons coredns / kube-proxy / vpc-cni</li>
-  <li><b>ECR repository</b> devops-challenge-2-app, scan on push, keep the last 5 tagged images</li>
+  <li><b>EKS cluster</b> eks-gitops-cluster, Kubernetes 1.34, managed node group on t3.small, add-ons coredns / kube-proxy / vpc-cni</li>
+  <li><b>ECR repository</b> eks-gitops-app, scan on push, keep the last 5 tagged images</li>
   <li><b>In-cluster controllers</b> — AWS Load Balancer Controller, Cluster Autoscaler, metrics-server</li>
   <li><b>IAM</b> — IRSA roles for the load balancer controller and the autoscaler; a GitHub OIDC role for Actions on the gitops branch</li>
 </ul>
@@ -78,8 +78,8 @@ argocd/application.yaml         gitops branch only
 <h2>Running the Project Locally</h2>
 
 ```bash
-git clone https://github.com/SomoneL/devops-tech-challenge-2.git
-cd devops-tech-challenge-2
+git clone https://github.com/SomoneL/eks-argocd-gitops-pipeline.git
+cd eks-argocd-gitops-pipeline
 nvm use 16
 npm ci
 node index.js
@@ -116,7 +116,7 @@ Expect 15 to 20 minutes. The node group takes 5 to 10 minutes after the control 
 <h3>Step 2: Configure kubectl</h3>
 
 ```bash
-aws eks --region us-east-1 update-kubeconfig --name devops-ch2-cluster
+aws eks --region us-east-1 update-kubeconfig --name eks-gitops-cluster
 kubectl get nodes
 kubectl get pods -A
 ```
@@ -142,7 +142,7 @@ VPC_ID=$(cd terraform && terraform output -raw vpc_id)
 
 helm install aws-load-balancer-controller eks/aws-load-balancer-controller \
   -n kube-system \
-  --set clusterName=devops-ch2-cluster \
+  --set clusterName=eks-gitops-cluster \
   --set region=us-east-1 \
   --set vpcId=$VPC_ID \
   --set serviceAccount.create=false \
@@ -163,7 +163,7 @@ helm repo update
 
 helm install cluster-autoscaler autoscaler/cluster-autoscaler \
   -n kube-system \
-  --set autoDiscovery.clusterName=devops-ch2-cluster \
+  --set autoDiscovery.clusterName=eks-gitops-cluster \
   --set awsRegion=us-east-1 \
   --set rbac.serviceAccount.create=false \
   --set rbac.serviceAccount.name=cluster-autoscaler

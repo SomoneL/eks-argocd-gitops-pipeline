@@ -1,6 +1,6 @@
 apiVersion: v2
 name: hello-world
-description: Hello World app for DevOps Tech Challenge 2
+description: Hello World app deployed to EKS with Helm
 type: application
 version: 0.1.0
 appVersion: "1.0.0"
