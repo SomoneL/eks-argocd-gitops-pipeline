@@ -2,8 +2,8 @@ pipeline {
   agent any
   environment {
     AWS_REGION   = 'us-east-1'
-    ECR_REPO     = '318630425437.dkr.ecr.us-east-1.amazonaws.com/devops-challenge-2-app'
-    CLUSTER_NAME = 'devops-ch2-cluster'
+    ECR_REPO     = '<AWS_ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/eks-gitops-app'
+    CLUSTER_NAME = 'eks-gitops-cluster'
     IMAGE_TAG    = "${env.BUILD_NUMBER}"
   }
   stages {

@@ -25,7 +25,7 @@ jobs:
 
       - name: Build and push
         env:
-          ECR_REPO: ${{ steps.ecr-login.outputs.registry }}/devops-challenge-2-app
+          ECR_REPO: ${{ steps.ecr-login.outputs.registry }}/eks-gitops-app
           TAG: ${{ github.sha }}
         run: |
           docker build -t $ECR_REPO:$TAG .

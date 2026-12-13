@@ -18,7 +18,7 @@ resource "aws_iam_role" "github_actions" {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
         }
         StringLike = {
-          "token.actions.githubusercontent.com:sub" = "repo:SomoneL/devops-tech-challenge-2:ref:refs/heads/gitops"
+          "token.actions.githubusercontent.com:sub" = "repo:SomoneL/eks-argocd-gitops-pipeline:ref:refs/heads/gitops"
         }
       }
     }]

@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/YOUR_USERNAME/devops-tech-challenge-2.git
+    repoURL: https://github.com/SomoneL/eks-argocd-gitops-pipeline.git
     targetRevision: gitops
     path: helm/hello-world
   destination:
