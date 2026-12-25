@@ -1,5 +1,9 @@
 # Two CI/CD Paths to Amazon EKS: Jenkins and GitOps with Argo CD
 
+## Architecture
+
+![Architecture](docs/architecture.png)
+
 Node.js app on Amazon EKS, provisioned with Terraform and packaged with Helm. Deployed two ways: a push-based Jenkins pipeline and pull-based GitOps with GitHub Actions and Argo CD
 
 <h2>Overview</h2>
